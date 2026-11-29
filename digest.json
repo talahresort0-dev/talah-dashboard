@@ -3,7 +3,7 @@
  "site": "https://talahresort0-dev.github.io/talah-dashboard/",
  "replies_page": "https://talahresort0-dev.github.io/talah-dashboard/#replies",
  "this_week": {
-  "new_reviews": 6,
+  "new_reviews": 7,
   "new_negative": 0,
   "reviews": [
    {
@@ -53,11 +53,19 @@
     "replied": false,
     "negative": false,
     "draft": null
+   },
+   {
+    "platform": "بوكينق",
+    "rating": "6.0 من 10",
+    "text": "مرضي — أعجبني: المنتجع نظيف وهاديء وجميل جدا وكبير ماشاء الله لكن ينقصه بعض الاشياء ويحتاج زياده اهتمام — لم يعجبني: بعيد جدا من الخدمات والمطبخ مافيه اي ادوات فقط قدر وصحنين بما انه شاليه وبعيد عن الخدمات المفروض على الاقل توقير ادوات الطبخ والاكل حتى ملاعق مو لاقين\nطشاشات الحمام اكرمكم الله سيئه ت",
+    "replied": false,
+    "negative": false,
+    "draft": "شكراً لك أستاذ حسن على إقامتك معنا وعلى إشادتك بنظافة المنتجع وهدوئه. نعتذر عن عدم توفر أدوات الطبخ والأكل الكافية في المطبخ، وعن حالة رشاشات دورة المياه وقوة رائحة الكلور في المسبح. أحلنا ملاحظاتك للفريق المختص لمراجعتها، ونأمل أن نسعد باستضافتك مرة أخرى.\n\nإدارة منتجع وشاليهات تالة"
    }
   ]
  },
- "pending_replies": 49,
- "pending_high": 16,
+ "pending_replies": 50,
+ "pending_high": 17,
  "replies_resolved_this_week": 0,
  "last_month": {
   "month": "2026-10",
