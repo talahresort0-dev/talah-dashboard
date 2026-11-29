@@ -1,0 +1,122 @@
+{
+ "generated": "2026-11-29",
+ "site": "https://talahresort0-dev.github.io/talah-dashboard/",
+ "replies_page": "https://talahresort0-dev.github.io/talah-dashboard/#replies",
+ "this_week": {
+  "new_reviews": 6,
+  "new_negative": 0,
+  "reviews": [
+   {
+    "platform": "قوقل",
+    "rating": "5 من 5",
+    "text": "تجربة أكثر من رائعة، قضيت يومين من أجمل الأيام في هذا المنتجع، المكان يفوق الوصف من جماله وهدوئه ونظافته واهتمامهم بأدق التفاصيل. الأجواء مريحة وتفتح النفس، وكل زاوية فيه لها جمالها الخاص. شكرًا للقائمين على المكان على حسن الاستقبال …",
+    "replied": false,
+    "negative": false,
+    "draft": null
+   },
+   {
+    "platform": "قوقل",
+    "rating": "5 من 5",
+    "text": "المنتجع جميل ونظيف بس فيه مشكلها دورة المياه الرشاشات  خربانه وضعيفه وتقطر ارجو المعالجة في اسرع وقت",
+    "replied": false,
+    "negative": false,
+    "draft": null
+   },
+   {
+    "platform": "قوقل",
+    "rating": "5 من 5",
+    "text": "زبون دائم - مكان خورافي",
+    "replied": false,
+    "negative": false,
+    "draft": null
+   },
+   {
+    "platform": "قوقل",
+    "rating": "5 من 5",
+    "text": "ماشاءالله منتجع رائع وجميل وتجربه ممتازه ماقصروا صراحه معنا واشكرهم على الاهتمام بأدق التفاصيل والنظافه 🌷🌷\nوالشكر لاستاذه سهى على تعاونها 🤍 …",
+    "replied": false,
+    "negative": false,
+    "draft": null
+   },
+   {
+    "platform": "قوقل",
+    "rating": "5 من 5",
+    "text": "شكرا للجميع وعلى راسهم الاخ ابو راكان على حسن الاستقبال والاستضافة والموظفين بالاستقبال سعود والشباب",
+    "replied": false,
+    "negative": false,
+    "draft": null
+   },
+   {
+    "platform": "قوقل",
+    "rating": "4 من 5",
+    "text": "",
+    "replied": false,
+    "negative": false,
+    "draft": null
+   }
+  ]
+ },
+ "pending_replies": 49,
+ "pending_high": 16,
+ "replies_resolved_this_week": 0,
+ "last_month": {
+  "month": "2026-10",
+  "reviews": 28,
+  "google": 24,
+  "booking": 4,
+  "avg10": 9.04,
+  "google_avg_stars": 4.54,
+  "negative_pct": 7,
+  "google_reply_pct": 4,
+  "top_complaints": [
+   [
+    "الحشرات والقطط",
+    1
+   ],
+   [
+    "الحجز والتأمين",
+    1
+   ],
+   [
+    "النظافة العامة",
+    1
+   ],
+   [
+    "الأثاث والصيانة",
+    1
+   ]
+  ]
+ },
+ "month_before": {
+  "month": "2026-09",
+  "reviews": 22,
+  "google": 21,
+  "booking": 1,
+  "avg10": 8.64,
+  "google_avg_stars": 4.29,
+  "negative_pct": 9,
+  "google_reply_pct": 33,
+  "top_complaints": [
+   [
+    "الرقابة والسلامة",
+    2
+   ],
+   [
+    "الموقع والمسافة",
+    1
+   ],
+   [
+    "النظافة العامة",
+    1
+   ],
+   [
+    "نظافة مياه المسابح",
+    1
+   ],
+   [
+    "الأثاث والصيانة",
+    1
+   ]
+  ]
+ }
+}
