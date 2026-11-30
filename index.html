@@ -75,6 +75,27 @@ details{margin-top:18px;color:var(--muted);font-size:14px}
 .badge{display:inline-block;min-width:22px;padding:0 7px;border-radius:999px;background:var(--bad-tint);color:var(--bad);font-size:13px;line-height:22px;text-align:center;font-variant-numeric:tabular-nums}
 .check{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--fg);cursor:pointer;min-height:42px}
 .check input{width:20px;height:20px;accent-color:var(--accent);margin:0}
+.ypills button{min-width:84px}
+.ynote{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--warn-tint);color:#7a5414;font-size:14px;line-height:1.7}
+.ycard h2{display:flex;align-items:center;gap:8px;font-size:19px}
+.ystats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0 14px}
+.ystat{background:#faf8f4;border-radius:12px;padding:8px 12px}
+.ystat .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.4}
+.ystat .l{font-size:13px;color:var(--muted)}
+.ystat .d{font-size:12px;font-variant-numeric:tabular-nums}
+.d.up{color:var(--ok)}.d.down{color:var(--bad)}.d.flat{color:var(--muted)}
+.ysec{margin:14px 0 6px;font-size:15px;font-weight:600}
+.ysec.bad{color:var(--bad)}.ysec.good{color:var(--ok)}
+.yrow{display:grid;grid-template-columns:minmax(110px,40%) 1fr auto;gap:10px;align-items:center;font-size:14.5px;padding:3px 0}
+.ybar{height:10px;border-radius:6px;background:#f1efe9;overflow:hidden}
+.ybar>i{display:block;height:100%;border-radius:6px}
+.ybar.bad>i{background:var(--bad-soft)}.ybar.good>i{background:var(--accent-soft)}
+.yrow .n{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;white-space:nowrap}
+.yempty{color:var(--muted);padding:6px 0}
+.ytag{display:inline-block;font-size:12px;padding:0 8px;border-radius:999px;background:var(--warn-tint);color:#7a5414;font-weight:500}
+.ycols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:4px 28px}
+.yan{display:block;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:16px;line-height:1.9;color:var(--fg)}
+.rhelp{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
 #view-replies{max-width:920px}
 .rlist{display:grid;gap:14px}
 .rcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);border-inline-start:5px solid var(--line)}
@@ -95,7 +116,10 @@ a.btnlink{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;
 button.copied{background:var(--ok);border-color:var(--ok);color:#fff}
 .empty{padding:28px;text-align:center;color:var(--muted)}
 @media (max-width:640px){
- .tabs a{flex:1 1 50%;justify-content:center;padding:12px 6px;font-size:15px}
+ .tabs a{flex:1 1 33%;justify-content:center;padding:12px 2px;font-size:13.5px;gap:4px;white-space:nowrap}
+ .tabs-in{padding:0 6px}
+ .quick.ypills button{flex:1 1 22%;min-width:0;padding:4px 6px}
+ .yrow{grid-template-columns:minmax(96px,42%) 1fr auto;gap:8px}
  .rcard{padding:14px}
  .ractions>*{flex:1 1 45%;justify-content:center}
  .ractions .check{flex:1 1 100%}
@@ -129,7 +153,7 @@ button.copied{background:var(--ok);border-color:var(--ok);color:#fff}
 <p class="tagline">تحليل آراء الضيوف في قوقل ماب وبوكينق: ما يمدحونه، وما يشتكون منه، وكيف يتغير مع الوقت.</p>
 <p class="updated" id="updated"></p>
 </div></header>
-<nav class="tabs" aria-label="أقسام الصفحة"><div class="tabs-in"><a href="#dash" id="t-dash" class="on">لوحة التقييمات</a><a href="#replies" id="t-rep">الردود المقترحة <span class="badge" id="rep-count">—</span></a></div></nav>
+<nav class="tabs" aria-label="أقسام الصفحة"><div class="tabs-in"><a href="#dash" id="t-dash" class="on">لوحة التقييمات</a><a href="#yearly" id="t-year">الملخص السنوي</a><a href="#replies" id="t-rep">الردود المقترحة <span class="badge" id="rep-count">—</span></a></div></nav>
 <div class="wrap" id="view-dash">
 <div class="card lead-card"><p class="lead">في التحديد الحالي <b id="lead-n">—</b> مراجعة، متوسطها <b id="lead-avg">—</b> من 10، وأكثر موضوع يشتكي منه الضيوف فيها: «<b id="lead-top">—</b>».</p></div>
 
@@ -175,6 +199,12 @@ button.copied{background:var(--ok);border-color:var(--ok);color:#fff}
 <div class="tbl-wrap"><table><thead><tr><th>المنصة</th><th>التقييم</th><th>الشهر</th><th>التعليق</th><th>الشكاوى</th><th>رُدّ عليه</th></tr></thead><tbody id="list"></tbody></table></div><button id="more" type="button" hidden>عرض المزيد</button></div>
 
 <details><summary>كيف حُسبت الأرقام</summary><p>المصدر: كل مراجعات قوقل ماب التي يعرضها قوقل، وكل تقييمات لوحة شركاء بوكينق. وحّدنا التقييم على 10: نجوم قوقل × 2. «سلبي» أقل من 6 (أي نجمة أو نجمتان في قوقل)، و«إيجابي» 8 فأعلى. صُنّفت المواضيع آلياً بكلمات مفتاحية عربية وإنجليزية: الشكوى تعني عبارة سلبية صريحة، والمدح يعني ذكر الموضوع في تقييم إيجابي بلا شكوى. لذلك الأعداد تقريبية وغرضها ترتيب الأولويات. نحو ربع تعليقات قوقل الطويلة يعرضها قوقل مقطوعة. تتحدث البيانات أسبوعياً.</p></details>
+</div>
+
+<div class="wrap" id="view-yearly" hidden>
+<div class="card lead-card"><p class="lead" id="y-lead">جارٍ التحميل…</p></div>
+<div class="card filters-card"><p class="filters-title">المنصة</p><div class="quick ypills" id="y-plat"><button type="button" data-p="قوقل" class="on">قوقل ماب</button><button type="button" data-p="بوكينق">بوكينق</button></div><p class="filters-title" style="margin-top:12px">السنة</p><div class="quick ypills" id="y-pills"></div><p class="ynote" id="y-note" hidden></p></div>
+<div id="y-cards"></div>
 </div>
 
 <div class="wrap" id="view-replies" hidden>
@@ -326,6 +356,7 @@ const isDone=r=>ls.get('talah_done_'+r.id)==='1';
 const answered=r=>{const x=BYID.get(r.id);return x&&x.replied==='1';};
 function grow(t){t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px';}
 function copyText(txt){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(txt);return new Promise((ok,no)=>{const t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok();}catch(e){no(e);}t.remove();});}
+function phrase(r){const t=(r.review||'').replace(/^.*?—\s*/,'');if(!t||/^\(بدون نص\)$/.test(t.trim()))return '';const w=t.replace(/[\n\r]+/g,' ').split(/\s+/).filter(x=>x.length>1&&!/^[—\-:.,!؟?]+$/.test(x));return w.slice(0,4).join(' ');}
 function renderReplies(){
  const pri=$('r-pri').value,plat=$('r-plat').value,hide=$('r-hide').checked;
  const open=REPLIES.filter(r=>!answered(r));
@@ -341,24 +372,58 @@ function renderReplies(){
   `<p class="rlabel">تعليق الضيف</p><blockquote class="rev">${esc(r.review)}</blockquote>`+
   `<p class="rlabel">الرد المقترح (يمكنك تعديله هنا)</p><textarea class="reply" aria-label="الرد المقترح">${esc(txt)}</textarea>`+
   `<p class="hint"${/\[[^\]]+\]/.test(txt)?'':' hidden'}>عدّل ما بين القوسين [ ] قبل النشر.</p>`+
-  `<div class="ractions"><button type="button" class="primary copy">نسخ الرد</button><button type="button" class="reset"${ed!=null?'':' hidden'}>استرجاع النص المقترح</button><a class="btnlink" href="${url}" target="_blank" rel="noopener">فتح المراجعات في ${esc(r.platform)}</a><label class="check"><input type="checkbox" class="done"${done?' checked':''}> رددت عليه</label></div></article>`;}).join('');
+  `<div class="ractions"><button type="button" class="primary copy">نسخ الرد</button><button type="button" class="reset"${ed!=null?'':' hidden'}>استرجاع النص المقترح</button>${phrase(r)?'<button type="button" class="findp">نسخ جملة للبحث</button>':''}<a class="btnlink" href="${url}" target="_blank" rel="noopener">فتح المراجعات في ${esc(r.platform)}</a><label class="check"><input type="checkbox" class="done"${done?' checked':''}> رددت عليه</label></div><p class="rhelp">${r.platform==='قوقل'?(phrase(r)?'للوصول للتعليق: افتح صفحة المنتجع في قوقل ماب ← «المراجعات» ← الصق الجملة المنسوخة في خانة البحث داخل المراجعات ← اضغط «رد». أو من التطبيق: «النشاط التجاري» ← «المراجعات».':'هذا التقييم بلا نص: افتح قوقل ماب ← «النشاط التجاري» ← «المراجعات»، وابحث عن اسم الضيف '+esc(r.guest)+' بين التقييمات غير المردود عليها.'):'في لوحة شركاء بوكينق: «التقييمات» ← رتّب حسب الأحدث ← ابحث عن اسم الضيف وتاريخ التقييم ← «قم بالرد».'}</p></article>`;}).join('');
  el.querySelectorAll('textarea.reply').forEach(grow);
 }
 $('r-list').addEventListener('input',e=>{const t=e.target;if(!t.matches('textarea.reply'))return;const c=t.closest('.rcard'),r=REPLIES.find(x=>x.id===c.dataset.id);grow(t);ls.set('talah_edit_'+r.id,t.value===r.reply?null:t.value);c.querySelector('.reset').hidden=t.value===r.reply;c.querySelector('.hint').hidden=!/\[[^\]]+\]/.test(t.value);});
 $('r-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.closest('.rcard'),r=REPLIES.find(x=>x.id===c.dataset.id),t=c.querySelector('textarea');
  if(b.classList.contains('copy')){copyText(t.value).then(()=>{b.textContent='تم النسخ ✓';b.classList.add('copied');setTimeout(()=>{b.textContent='نسخ الرد';b.classList.remove('copied');},1800);}).catch(()=>{t.focus();t.select();b.textContent='حدّد النص وانسخه';});}
+ if(b.classList.contains('findp')){copyText(phrase(r)).then(()=>{b.textContent='نُسخت: «'+phrase(r)+'»';b.classList.add('copied');setTimeout(()=>{b.textContent='نسخ جملة للبحث';b.classList.remove('copied');},2500);});}
  if(b.classList.contains('reset')){t.value=r.reply;ls.set('talah_edit_'+r.id,null);grow(t);b.hidden=true;c.querySelector('.hint').hidden=!/\[[^\]]+\]/.test(t.value);}});
 $('r-list').addEventListener('change',e=>{if(!e.target.matches('input.done'))return;const c=e.target.closest('.rcard');ls.set('talah_done_'+c.dataset.id,e.target.checked?'1':null);if($('r-hide').checked&&e.target.checked){c.style.transition='opacity .4s';c.style.opacity='0';setTimeout(renderReplies,400);}else{c.classList.toggle('is-done',e.target.checked);renderReplies();}});
 ['r-pri','r-plat','r-hide'].forEach(id=>$(id).addEventListener('change',renderReplies));
-function route(){const rep=location.hash==='#replies';$('view-dash').hidden=rep;$('view-replies').hidden=!rep;$('t-dash').classList.toggle('on',!rep);$('t-rep').classList.toggle('on',rep);if(!rep&&ROWS.length)render();if(rep&&REPLIES.length)renderReplies();}
+
+let YEAR='',YPLAT='قوقل';
+const YT=(r)=>{const y=(r.month||'').slice(0,4);return y&&y<='2022'?'old':y;};const YL=y=>y==='old'?'2022 وما قبل':y;let ANALYSIS={};
+function pct(a,b){return b?Math.round(a/b*100):0;}
+function delta(cur,prev,unit,dec,inv){unit=unit||'';if(prev==null||cur==null)return '';const d=cur-prev;const cls=Math.abs(d)<(dec?0.05:1)?'flat':((d>0)!==!!inv?'up':'down');if(cls==='flat')return '<div class="d flat">دون تغيير عن السنة السابقة</div>';const sign=d>0?'+':'';return `<div class="d ${cls}">${sign}${dec?nf2.format(d):nf.format(Math.round(d))}${unit} عن السنة السابقة</div>`;}
+function topicRows(list,cls,n){if(!list.length)return '<p class="yempty">لا يوجد ما يكفي من التعليقات.</p>';const mx=list[0].c;return list.map(t=>`<div class="yrow"><span>${esc(t.t)}</span><div class="ybar ${cls}"><i style="width:${Math.max(4,t.c/mx*100)}%"></i></div><span class="n">${nf.format(t.c)} · ${nf.format(pct(t.c,n))}%</span></div>`).join('');}
+function yStats(rs){if(!rs.length)return null;const n=rs.length,isG=rs[0].platform==='قوقل';const tc=k=>TOPICS.map(t=>({t,c:rs.filter(r=>has(r[k],t)).length})).filter(x=>x.c>0).sort((a,b)=>b.c-a.c);
+ return {n,nt:rs.filter(r=>(r.text||'').trim()).length,isG,avg:isG?mean(rs.map(r=>+r.stars)):mean(rs.map(r=>+r.score10)),neg:pct(rs.filter(r=>mood(r)==='neg').length,n),rep:pct(rs.filter(r=>r.replied==='1').length,n),approx:rs.filter(r=>r.exact!=='1').length,comp:tc('complaints').slice(0,6),praise:tc('praise').slice(0,6),
+  cats:isG?[]:[['staff','طاقم العمل'],['clean','النظافة'],['comfort','الراحة'],['facilities','المرافق'],['location','الموقع'],['value','القيمة مقابل المال']].map(([k,l])=>{const v=rs.filter(r=>r[k]!=='').map(r=>+r[k]);return v.length?{l,v:mean(v)}:null;}).filter(Boolean)};}
+function renderYearly(){
+ document.querySelectorAll('#y-plat button').forEach(b=>{b.classList.toggle('on',b.dataset.p===YPLAT);b.onclick=()=>{YPLAT=b.dataset.p;renderYearly();};});
+ const PR=ROWS.filter(r=>r.platform===YPLAT),label=YPLAT==='قوقل'?'قوقل ماب':'بوكينق';
+ const years=[...new Set(PR.map(YT).filter(Boolean))].sort((a,b)=>a==='old'?1:b==='old'?-1:b.localeCompare(a));if(!YEAR||years.indexOf(YEAR)<0)YEAR=years[0];
+ $('y-pills').innerHTML=years.map(y=>`<button type="button" data-y="${y}" class="${y===YEAR?'on':''}">${YL(y)}</button>`).join('');
+ $('y-pills').querySelectorAll('button').forEach(b=>b.onclick=()=>{YEAR=b.dataset.y;renderYearly();});
+ const last=latest(),prevY=YEAR==='old'?'':(+YEAR-1<=2022?'old':String(+YEAR-1)),partial=YEAR===last.slice(0,4);
+ const rs=PR.filter(r=>YT(r)===YEAR),st=yStats(rs),pv=prevY?yStats(PR.filter(r=>YT(r)===prevY)):null;
+ const notes=[];if(partial)notes.push('هذه السنة لم تكتمل بعد: البيانات حتى '+fmtMonth(last)+'.');
+ if(st&&st.approx)notes.push('⚠ تاريخ '+nf.format(st.approx)+' مراجعة ('+nf.format(pct(st.approx,st.n))+'%) في '+(YEAR==='old'?'هذه الفترة':'هذه السنة')+' تقريبي: قوقل يعرض «قبل سنة» أو «قبل سنتين» بدل التاريخ، فقد يكون بعضها من السنة المجاورة.');
+ $('y-note').hidden=!notes.length;$('y-note').innerHTML=notes.map(esc).join('<br>');
+ if(!st){$('y-cards').innerHTML=`<div class="card"><p class="yempty">لا توجد تقييمات ${label} في ${YL(YEAR)}.</p></div>`;$('y-lead').textContent='';return;}
+ const avgTxt=st.isG?nf2.format(st.avg)+' <span class="l">من 5</span>':nf2.format(st.avg)+' <span class="l">من 10</span>';
+ $('y-cards').innerHTML=`<div class="card ycard"><h2>${label} · ${YL(YEAR)} ${st.approx?'<span class="ytag">تواريخ تقريبية</span>':''}</h2>
+  <div class="ystats"><div class="ystat"><div class="l">عدد المراجعات</div><div class="v">${nf.format(st.n)}</div>${pv&&!partial?delta(st.n,pv.n,'',false):''}</div>
+  <div class="ystat"><div class="l">المتوسط</div><div class="v">${avgTxt}</div>${pv?delta(st.avg,pv.avg,'',true):''}</div>
+  <div class="ystat"><div class="l">السلبية</div><div class="v">${nf.format(st.neg)}%</div>${pv?delta(st.neg,pv.neg,' نقطة',false,true):''}</div>
+  ${st.isG?`<div class="ystat"><div class="l">نسبة الرد</div><div class="v">${nf.format(st.rep)}%</div>${pv?delta(st.rep,pv.rep,' نقطة',false):''}</div>`:''}</div>
+  <div class="ycols"><div><p class="ysec bad">أبرز المشاكل</p>${topicRows(st.comp,'bad',st.nt)}</div><div><p class="ysec good">أبرز الإيجابيات</p>${topicRows(st.praise,'good',st.nt)}</div></div>
+  ${st.cats.length?`<p class="ysec">فئات بوكينق (من 10)</p>`+st.cats.map(c=>`<div class="yrow"><span>${esc(c.l)}</span><div class="ybar good"><i style="width:${c.v*10}%"></i></div><span class="n">${nf2.format(c.v)}</span></div>`).join(''):''}
+  <p class="sub" style="margin:10px 0 0">الرقم بجانب كل موضوع: عدد المراجعات · نسبتها من ${nf.format(st.nt)} مراجعة مكتوبة على ${label} في ${YL(YEAR)}.</p></div>`;
+ const c1=st.comp[0],p1=st.praise[0],an=(ANALYSIS[YEAR]||{})[YPLAT];
+ $('y-lead').innerHTML=`${label} في ${YL(YEAR)}: <b>${nf.format(st.n)}</b> مراجعة${c1?'، أكثر مشكلة تكررت «<b>'+esc(c1.t)+'</b>»':''}${p1?'، وأكثر ما مدحه الضيوف «<b>'+esc(p1.t)+'</b>»':''}.`+(an?`<span class="yan"><b>قراءة السنة:</b> ${esc(an)}</span>`:'');
+}
+function route(){const h=location.hash,rep=h==='#replies',yr=h==='#yearly',dash=!rep&&!yr;$('view-dash').hidden=!dash;$('view-replies').hidden=!rep;$('view-yearly').hidden=!yr;$('t-dash').classList.toggle('on',dash);$('t-rep').classList.toggle('on',rep);$('t-year').classList.toggle('on',yr);if(dash&&ROWS.length)render();if(rep&&REPLIES.length)renderReplies();if(yr&&ROWS.length)renderYearly();}
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0);});
 
 $('list-note').textContent='جارٍ تحميل البيانات…';
 const nowYM=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');})();
 const diffM=m=>{const [y1,m1]=nowYM.split('-').map(Number),[y2,m2]=(m||nowYM).split('-').map(Number);return (y1-y2)*12+(m1-m2);};
 const perOf=m=>m<12?'آخر 12 شهراً':m<24?'قبل سنة':m<36?'قبل سنتين':m<48?'قبل 3 سنوات':'قبل 4 سنوات فأكثر';
-Promise.all([fetch('reviews.csv',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text();}),fetch('updates.csv',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>''),fetch('updated.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('replies.csv',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>'')])
- .then(([csv,upd,u,rep])=>{const byId=BYID;parseCSV(csv).forEach(r=>byId.set(r.id,r));if(upd&&upd.trim())parseCSV(upd).forEach(r=>{if(r.id)byId.set(r.id,Object.assign(byId.get(r.id)||{},r));});ROWS=[...byId.values()];ROWS.forEach(r=>{r.period=perOf(diffM(r.month));});fillMonths();if(u&&u.at){$('updated').textContent='آخر تحديث للبيانات: '+new Date(u.at).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{year:'numeric',month:'long',day:'numeric'})+' · '+nf.format(ROWS.length)+' مراجعة من قوقل ماب وبوكينق';}REPLIES=rep&&rep.trim()?parseCSV(rep).filter(r=>r.id&&r.reply).sort((a,b)=>((PRI[a.priority]||PRI['منخفضة'])[2]-(PRI[b.priority]||PRI['منخفضة'])[2])||((BYID.get(b.id)||{}).month||'').localeCompare((BYID.get(a.id)||{}).month||'')):[];renderReplies();route();})
+Promise.all([fetch('reviews.csv',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text();}),fetch('updates.csv',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>''),fetch('updated.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('replies.csv',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>''),fetch('analysis.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}))])
+ .then(([csv,upd,u,rep,an])=>{ANALYSIS=an||{};const byId=BYID;parseCSV(csv).forEach(r=>byId.set(r.id,r));if(upd&&upd.trim())parseCSV(upd).forEach(r=>{if(r.id)byId.set(r.id,Object.assign(byId.get(r.id)||{},r));});ROWS=[...byId.values()];ROWS.forEach(r=>{r.period=perOf(diffM(r.month));});fillMonths();if(u&&u.at){$('updated').textContent='آخر تحديث للبيانات: '+new Date(u.at).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{year:'numeric',month:'long',day:'numeric'})+' · '+nf.format(ROWS.length)+' مراجعة من قوقل ماب وبوكينق';}REPLIES=rep&&rep.trim()?parseCSV(rep).filter(r=>r.id&&r.reply).sort((a,b)=>((PRI[a.priority]||PRI['منخفضة'])[2]-(PRI[b.priority]||PRI['منخفضة'])[2])||((BYID.get(b.id)||{}).month||'').localeCompare((BYID.get(a.id)||{}).month||'')):[];renderReplies();route();})
  .catch(()=>{$('list-note').textContent='تعذّر تحميل البيانات. حدّث الصفحة بعد قليل.';});
 })();
 </script>
